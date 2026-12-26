@@ -1,0 +1,28 @@
+:root { color-scheme: light; --ink:#14213d; --paper:#fff; --bg:#e8eef4; --accent:#0b6e4f; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+main { max-width:40rem; margin:2rem auto; padding:1.5rem; background:var(--paper); border-top:8px solid var(--accent); }
+label { display:block; margin:1rem 0; font-weight:600; }
+input:not([type=radio]), textarea { display:block; width:100%; padding:.6rem; font:inherit; border:1px solid var(--ink); }
+fieldset { border:0; padding:0; margin:0; }
+legend { font-weight:600; }
+.option { display:flex; gap:.75rem; margin:.5rem 0; padding:.75rem; border:2px solid var(--ink); }
+.option:has(:checked) { border-color:var(--accent); background:#e3f3ec; }
+button { padding:.7rem 1.2rem; font:inherit; font-weight:600; color:#fff; background:var(--accent); border:0; cursor:pointer; }
+button:disabled { opacity:.5; }
+table { width:100%; border-collapse:collapse; margin-bottom:1.5rem; }
+th, td { text-align:left; padding:.5rem; border-bottom:1px solid #ccd; overflow-wrap:anywhere; }
+
+h1 { font-size:1.6rem; line-height:1.2; }
+h2 { font-size:1.2rem; }
+li { margin:.5rem 0; overflow-wrap:anywhere; }
+li button { padding:.35rem .75rem; margin-left:.5rem; font-size:.875rem; }
+
+/* Phones */
+@media (max-width: 600px) {
+  main { margin:0; padding:1rem; min-height:100vh; }
+  h1 { font-size:1.4rem; }
+  form > button, #login, #logout { width:100%; }
+  table { font-size:.875rem; }
+  th, td { padding:.4rem .25rem; }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Leaderboard</h1>
+    <button id="login">Sign in with Google</button>
+    <button id="logout" hidden>Sign out</button>
+    <p id="status" role="status"></p>
+    <section id="results" hidden>
+      <h2>Candidates</h2>
+      <form id="candidateForm">
+        <label>Candidate name <input id="candidateName" maxlength="60" required></label>
+        <button>Add candidate</button>
+      </form>
+      <ul id="candidateList"></ul>
+      <h2>Ranking</h2>
+      <table><thead><tr><th>Position</th><th>Candidate</th><th>Votes</th></tr></thead><tbody id="ranking"></tbody></table>
+      <h2>All votes</h2>
+      <table><thead><tr><th>Name</th><th>Candidate</th><th>Reason</th></tr></thead><tbody id="votes"></tbody></table>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
