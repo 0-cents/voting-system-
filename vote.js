@@ -1,11 +1,11 @@
 import { auth, db } from "./firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { collection, getDocs, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { collection, getDocs, getDoc, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const form = document.querySelector("#voteForm");
 const status = document.querySelector("#status");
 const button = form.querySelector("button");
+
 // Build one radio button per candidate saved by the admin
 async function loadCandidates() {
   button.disabled = true;
@@ -42,25 +42,23 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   status.textContent = "Sending your vote...";
   try {
-  const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
-    await setDoc(doc(db, "votes", `${user.uid}_${candidate}`), {
+    const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
+    // One record per Google account
+    await setDoc(doc(db, "votes", user.uid), {
       name, candidate, reason, createdAt: serverTimestamp()
     });
-   document.querySelector("#reason").value = "";
-form.querySelector("input[name=candidate]:checked").checked = false;
-button.disabled = false;
-status.textContent = `Vote for ${candidate} recorded. You can vote for another teacher.`;
+    form.hidden = true;
+    status.textContent = "Your vote has been recorded. Thank you.";
   } catch (error) {
     console.error(error);
     button.disabled = false;
     status.textContent = error.code === "permission-denied"
-      ? "Vote not accepted. This browser may have voted already."
+      ? "Vote not accepted. You have already voted."
       : "Could not send your vote. Check your internet and try again.";
   }
 });
 
-
-
+// Show the title set by the admin
 getDoc(doc(db, "settings", "election")).then((snap) => {
   if (snap.exists()) document.querySelector("#title").textContent = snap.data().title;
 });
