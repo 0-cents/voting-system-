@@ -103,3 +103,16 @@ $("#titleForm").addEventListener("submit", async (event) => {
     $("#status").textContent = "Could not save the title. Check your rules.";
   }
 });
+
+// Reset: deletes every vote, keeps candidates and title
+import { getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+$("#reset").addEventListener("click", async () => {
+  if (prompt("This permanently deletes ALL votes. Type RESET to continue.") !== "RESET") return;
+  try {
+    const snapshot = await getDocs(collection(db, "votes"));
+    await Promise.all(snapshot.docs.map((d) => deleteDoc(d.ref)));
+  } catch (error) {
+    $("#status").textContent = "Could not reset. Check your rules.";
+  }
+});
