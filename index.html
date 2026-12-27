@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cast your vote</title>
+  <title>Vote | G&amp;M Delightful Montessori Schools</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <main>
-    <h1>My Election</h1>
-    <p>Choose one candidate. The admin can see your name, choice and reason.</p>
+    <header>
+      <img src="logo.png" alt="G&amp;M Delightful Montessori Schools logo" class="logo">
+      <h1>Cast your vote</h1>
+      <p>G&amp;M Delightful Montessori Schools</p>
+    </header>
     <form id="voteForm">
-      <label>Your name <input id="name" maxlength="100" required></label>
-      <fieldset id="candidates"><legend>Candidate</legend></fieldset>
-      <label>Why this candidate? <textarea id="reason" maxlength="500" rows="4" required></textarea></label>
+      <label>Your name <input id="name" maxlength="100" placeholder="Enter your full name" required></label>
+      <fieldset id="candidates"><legend>Choose a teacher</legend></fieldset>
+      <label>Why this teacher? <textarea id="reason" maxlength="500" rows="4" placeholder="Tell us your reason" required></textarea></label>
       <button>Submit vote</button>
     </form>
     <p id="status" role="status"></p>
+    <p class="note">You will sign in with Google. The admin can see your name, choice and reason.</p>
   </main>
   <script type="module" src="vote.js"></script>
 </body>

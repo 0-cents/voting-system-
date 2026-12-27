@@ -1,0 +1,17 @@
+/* Home page only */
+:root { --accent:#2f62b5; --ink:#1f2d4d; }
+body { min-height:100vh; padding:1.5rem 1rem; background:linear-gradient(160deg,#dbe8fb,#f6f9ff 60%); }
+main { max-width:28rem; min-height:0; margin:0 auto; padding:0 0 1rem; border:0; border-radius:20px; overflow:hidden; box-shadow:0 12px 35px rgba(31,70,140,.15); }
+header { text-align:center; padding:1.5rem 1rem 1rem; border-bottom:4px solid var(--accent); }
+.logo { width:130px; max-width:45%; height:auto; }
+h1 { margin:.5rem 0 0; font-size:1.5rem; }
+header p { margin:.25rem 0 0; color:#546385; font-size:.9rem; }
+form, #status, .note { margin-left:1.25rem; margin-right:1.25rem; }
+input:not([type=radio]), textarea { margin-top:.35rem; border:1px solid #c3d0e8; border-radius:10px; background:#f8faff; font-weight:400; }
+input:focus, textarea:focus { outline:3px solid #b9cdf2; border-color:var(--accent); }
+.option { border:1px solid #c3d0e8; border-radius:12px; cursor:pointer; }
+.option:has(:checked) { border-color:var(--accent); background:#eaf1fd; }
+input[type=radio] { accent-color:var(--accent); }
+form > button { width:100%; border-radius:12px; }
+#status { font-weight:600; }
+.note { font-size:.8rem; color:#546385; text-align:center; }
