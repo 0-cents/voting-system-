@@ -92,3 +92,14 @@ onAuthStateChanged(auth, (user) => {
     }, denied)
   ];
 });
+
+// Election title shown on the voting page
+$("#titleForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await setDoc(doc(db, "settings", "election"), { title: $("#titleInput").value.trim() });
+    $("#status").textContent = "Title saved.";
+  } catch (error) {
+    $("#status").textContent = "Could not save the title. Check your rules.";
+  }
+});

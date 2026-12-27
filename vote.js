@@ -1,6 +1,7 @@
 import { auth, db } from "./firebase-config.js";
-import { signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { collection, getDocs, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const form = document.querySelector("#voteForm");
 const status = document.querySelector("#status");
@@ -41,12 +42,14 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   status.textContent = "Sending your vote...";
   try {
-    const { user } = await signInAnonymously(auth);
-    await setDoc(doc(db, "votes", user.uid), {
+  const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
+    await setDoc(doc(db, "votes", `${user.uid}_${candidate}`), {
       name, candidate, reason, createdAt: serverTimestamp()
     });
-    form.hidden = true;
-    status.textContent = "Your vote has been recorded. Thank you.";
+   document.querySelector("#reason").value = "";
+form.querySelector("input[name=candidate]:checked").checked = false;
+button.disabled = false;
+status.textContent = `Vote for ${candidate} recorded. You can vote for another teacher.`;
   } catch (error) {
     console.error(error);
     button.disabled = false;
@@ -54,4 +57,10 @@ form.addEventListener("submit", async (event) => {
       ? "Vote not accepted. This browser may have voted already."
       : "Could not send your vote. Check your internet and try again.";
   }
+});
+
+
+
+getDoc(doc(db, "settings", "election")).then((snap) => {
+  if (snap.exists()) document.querySelector("#title").textContent = snap.data().title;
 });
