@@ -29,6 +29,21 @@ async function loadCandidates() {
 }
 loadCandidates();
 
+const login = document.querySelector("#login");
+
+login.addEventListener("click", async () => {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" }); // always ask which Gmail
+  try {
+    await signInWithPopup(auth, provider);
+    login.style.display = "none";
+    form.hidden = false;
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Sign-in failed. Open this page in Chrome and try again.";
+  }
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const name = document.querySelector("#name").value.trim();
@@ -42,7 +57,7 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   status.textContent = "Sending your vote...";
   try {
-    const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
+    const user = auth.currentUser;
     // One record per Google account
     await setDoc(doc(db, "votes", user.uid), {
       name, candidate, reason, createdAt: serverTimestamp()
